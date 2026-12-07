@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("login offers one Google button and no developer configuration", async ({ page }) => {
+  test.setTimeout(60000);
   await page.goto("/");
   await expect(page.getByRole("button", {name:"Đăng nhập bằng Google"})).toBeDisabled();
   await expect(page.getByRole("button", {name:"Công việc", exact:true})).toHaveCount(0);

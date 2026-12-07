@@ -30,7 +30,7 @@ npm ci
 npm run dev
 ```
 
-Mở http://127.0.0.1:1420 để xem màn hình đăng nhập và Cài đặt kết nối/giao diện. Trình duyệt không có cầu nối OAuth native nên không vào dữ liệu công việc. Kiểm thử workspace dùng bridge giả trong thư mục tests, không có nút bỏ qua đăng nhập trong app.
+Mở http://127.0.0.1:1420 để xem màn hình đăng nhập. Trình duyệt không có cầu nối OAuth native nên không vào dữ liệu công việc. Kiểm thử workspace dùng bridge giả trong thư mục tests, không có nút bỏ qua đăng nhập trong app.
 
 ## Chạy desktop Windows
 
@@ -62,25 +62,22 @@ npm run desktop:build
 
 Bộ cài NSIS nằm ở `src-tauri/target/release/bundle/nsis/`. Bộ cài chưa ký số. Workflow `.github/workflows/windows.yml` cũng tạo bộ cài trên runner Windows khi chạy thủ công trong GitHub Actions hoặc push tag `v*`; kết quả nằm ở artifact `EasyNote-Windows`.
 
-## Kết nối Google Calendar và Gmail
+## Đăng nhập Google
 
-Kết nối Google thật chỉ hoạt động trong **bản desktop Windows**. Bản xem thử trình duyệt hiển thị hướng dẫn và cấu hình, không yêu cầu mật khẩu hoặc giả lập dữ liệu Google thật.
+Người dùng mở app, bấm **Đăng nhập bằng Google**, chọn tài khoản và cấp quyền trên trình duyệt. Không có màn hình nhập Client ID/secret hoặc cấu hình OAuth cho người cài. Thông tin ứng dụng Google được nhà phát triển đóng gói vào binary Rust khi build.
 
-1. Tạo/chọn một dự án ở [Google Cloud Console](https://console.cloud.google.com/).
-2. Trong APIs & Services, bật **Google Calendar API**, **Gmail API** và **Google Drive API**.
-3. Cấu hình OAuth consent (Google Auth Platform). Nếu để chế độ Testing, thêm tài khoản Gmail của bạn vào **Test users**.
-4. Tạo OAuth Client ID với loại ứng dụng **Desktop app**. Tải tệp JSON có phần `installed` (không phải Web application).
-5. Ở màn hình đăng nhập, vào **Cài đặt kết nối & giao diện**, chọn **Nhập cấu hình Google (.json)**, rồi **Lưu cấu hình Google**. Trở về và bấm **Đăng nhập bằng Google**. Sau đăng nhập, các cấu hình này nằm trong **Cài đặt & sao lưu**.
-6. Hoàn tất cấp quyền trên trình duyệt hệ thống trong 3 phút. Có thể hủy ngay trong app.
-7. Vào **Google & Gmail**, bấm **Lấy dữ liệu Google**. Chọn lịch và **Áp dụng lịch đã chọn**; chọn **Tạo lịch nhắc / Nhập sự kiện** hoặc **Tạo công việc** từ Gmail.
+Chủ ứng dụng cần [thiết lập Google một lần](docs/google-release-setup.md): tạo OAuth client Desktop app, bật Drive/Calendar/Gmail API, thêm JSON vào GitHub Actions secret `EASYNOTE_GOOGLE_CLIENT_JSON`, rồi chạy workflow. Tài khoản đang dùng chế độ Testing phải nằm trong danh sách Test users. Không commit JSON vào mã nguồn.
 
-Luồng OAuth dùng PKCE S256, state ngẫu nhiên và loopback HTTP trên `127.0.0.1` với cổng ngẫu nhiên. Bản desktop lưu OAuth config/token bằng **Windows Credential Manager**, không đưa vào localStorage hay JSON sao lưu. Access token được làm mới bằng refresh token khi cần. HTTP API dùng TLS qua Rust. Link Google mở bằng trình duyệt hệ thống với danh sách hostname cho phép.
+Google Calendar/Gmail giữ quyền chỉ đọc. Workspace EasyNote đồng bộ hai chiều qua Drive appDataFolder. Token cá nhân lưu trong Windows Credential Manager. OAuth Desktop client được phân phối cùng app; không phải service account hay mật khẩu của chủ ứng dụng. PKCE/state và Google consent bảo vệ phiên đăng nhập.
 
-Quyền: `userinfo.email`, `calendar.readonly`, `gmail.readonly`, `drive.appdata`. Riêng Gmail/Calendar chỉ tải khi bấm lấy dữ liệu và là **nhập một chiều vào EasyNote**, chưa gửi thư, đổi trạng thái thư hoặc ghi ngược lịch lên Google. Dữ liệu workspace EasyNote tự đồng bộ hai chiều qua Drive như mô tả bên dưới. Sự kiện nhập lại cập nhật thời gian/tiêu đề mà không tạo mục trùng và giữ trạng thái hoàn thành. Sự kiện đã hủy/xóa trên Google không tự xóa bản nhắc cục bộ đã nhập; có thể xóa trong Lịch & nhắc việc. Tắt kết nối xóa token trên máy và giữ các công việc/lịch nhắc đã nhập. Thu hồi quyền truy cập từ [kết nối trong Tài khoản Google](https://myaccount.google.com/connections) nếu muốn.
+## Tải bộ cài và portable
 
-Trong chế độ Testing, Google có thể giới hạn tuổi thọ refresh token; khi hết hạn cần kết nối lại. Khi phân phối công khai, scope Gmail bị hạn chế có thể yêu cầu xác minh ứng dụng theo chính sách Google. Không commit tệp OAuth hoặc đưa cấu hình tài khoản vào mã nguồn.
+Vào [GitHub Actions](https://github.com/congchinh1003-hash/AppHung/actions/workflows/windows.yml), chọn lần build thành công và tải artifact **EasyNote-Windows**. Bên trong có bộ cài `.exe`, `EasyNote-Portable-Windows-x64.zip` và SHA256SUMS.txt.
 
-Tài liệu triển khai: [OAuth cho Desktop](https://developers.google.com/identity/protocols/oauth2/native-app), [Gmail scopes](https://developers.google.com/workspace/gmail/api/auth/scopes), [Calendar events.list](https://developers.google.com/workspace/calendar/api/v3/reference/events/list).
+- Bộ cài cài cho tài khoản Windows hiện tại, không cần quyền admin, Rust hoặc Visual Studio Build Tools.
+- Portable: giải nén ZIP rồi mở EasyNote.exe. Dữ liệu vẫn nằm trong hồ sơ Windows; mang EXE sang máy khác không tự mang dữ liệu cục bộ, hãy đợi Drive đồng bộ thành công.
+- Cần WebView2 có sẵn trên Windows; app không cài/chỉnh runtime hệ thống trên máy công ty. Nếu thiếu, nhờ IT cung cấp.
+- Bản **PREVIEW-no-Google-login** chỉ để kiểm tra đóng gói, chưa đăng nhập được. Build phát hành mặc định dừng khi chưa có cấu hình OAuth.
 
 ## Dữ liệu và khôi phục
 
@@ -116,7 +113,7 @@ Google xác thực tài khoản trước khi app gọi load_workspace; lệnh đ
 
 ## Đồng bộ giữa các máy
 
-1. Dùng cùng tài khoản Google và cấu hình OAuth thuộc cùng dự án Google Cloud trên các máy. Bật Google Drive API trong dự án. Tài khoản đã đăng nhập bản cũ cần đăng xuất rồi đăng nhập lại để cấp thêm quyền `drive.appdata`.
+1. Cài bản EasyNote đã kích hoạt Google và dùng cùng tài khoản Google trên các máy. Chủ ứng dụng đóng gói sẵn OAuth trong bản phát hành; người dùng không phải cấu hình API. Tài khoản bản cũ cần đăng xuất/đăng nhập lại nếu chưa có quyền Drive.
 2. Mở app: dữ liệu máy được tải trước, sau đó app kiểm tra Drive. Máy mới trống sẽ tải workspace từ Drive; không cần nhập backup thủ công. Nếu máy mới đã có dữ liệu khác, app yêu cầu chọn phiên bản thay vì tự ghi đè.
 3. Sửa dữ liệu: lưu máy trước; chờ khoảng 2 giây sau thao tác cuối để tải lên. App kiểm tra lại mỗi phút, khi cửa sổ nhận focus hoặc có sự kiện mạng online. Không thay dữ liệu từ Drive khi đang mở form soạn thảo/xác nhận. Đăng nhập lúc khởi động vẫn cần mạng; mất mạng sau đăng nhập không chặn lưu việc cục bộ.
 4. Vào **Cài đặt & sao lưu → Đồng bộ Google Drive** để xem tài khoản, trạng thái, giờ thành công gần nhất, Đồng bộ ngay, tải bản sao và lịch sử khôi phục.

@@ -66,6 +66,7 @@ test('due reminder dispatches once, survives reload, and stays acknowledged', as
 test('snooze waits five minutes and then dispatches a second alert', async ({ page }) => {
   await browserChannels(page); await overdue(page);
   await page.clock.install({ time: new Date('2026-12-04T08:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-12-04T08:00:01Z'));
   await page.goto('/');
   await expect(popup(page)).toBeVisible();
   await popup(page).getByRole('button', { name: 'Nhắc lại 5 phút' }).click();
