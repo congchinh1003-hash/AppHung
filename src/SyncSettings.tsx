@@ -40,7 +40,7 @@ export default function SyncSettings({status,email,run,workspace}: {
       {[...status.versions].sort((a,b) => b.createdTime.localeCompare(a.createdTime)).slice(0,30).map(v => <div className="sync-version" key={v.id}><span>{new Date(v.createdTime).toLocaleString("vi-VN")}<small>{v.id.slice(-10)}</small></span><button className="btn" disabled={busy} onClick={() => void choose({version:v.id})}>Khôi phục bản này</button></div>)}
       {status.versions.length > 30 && <p>Đang hiển thị 30 phiên bản gần nhất. Các bản cũ hơn vẫn được giữ trên Drive.</p>}
     </details>
-    <p>Thiết lập một lần: bật Google Drive API trong dự án Google Cloud. Tài khoản đã kết nối trước đây cần đăng xuất và đăng nhập lại để cấp quyền dữ liệu ứng dụng Drive. Các máy cần dùng cấu hình OAuth thuộc cùng dự án Google Cloud.</p>
+    <p>Dùng cùng tài khoản Google và cùng bản EasyNote trên các máy. Nếu chưa cấp quyền Drive, hãy đăng xuất rồi đăng nhập lại và cho phép đồng bộ.</p>
     <p>Drive lưu trong thư mục dữ liệu riêng của ứng dụng, không hiện như tài liệu thông thường trong My Drive. Mất mạng: lưu trên máy và tự thử lại khi có mạng hoặc mỗi phút. Đăng nhập lúc mở app vẫn cần mạng.</p>
   </section>;
 }

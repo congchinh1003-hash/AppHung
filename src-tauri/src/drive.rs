@@ -10,7 +10,7 @@ async fn response(response: reqwest::Response) -> Result<Value, String> {
     let status = response.status();
     if !status.is_success() {
         return Err(match status.as_u16() {
-            401 | 403 => "Google Drive chưa được cấp quyền hoặc API chưa bật. Bật Google Drive API, đăng xuất rồi đăng nhập lại để cấp quyền đồng bộ.".into(),
+            401 | 403 => "Google Drive chưa sẵn sàng. Hãy đăng xuất rồi đăng nhập lại và cấp quyền đồng bộ; nếu vẫn lỗi, liên hệ nhà phát triển.".into(),
             429 => "Google Drive đang giới hạn lượt gọi. Dữ liệu vẫn lưu trên máy; sẽ thử lại sau.".into(),
             _ => format!("Google Drive trả lỗi {status}. Dữ liệu trên máy được giữ nguyên."),
         });

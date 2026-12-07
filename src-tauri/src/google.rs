@@ -164,9 +164,9 @@ async fn json_response(response: reqwest::Response) -> Result<Value, String> {
     let status = response.status();
     if !status.is_success() {
         return Err(match status.as_u16() {
-            400 => "Google từ chối yêu cầu. Kiểm tra cấu hình OAuth Desktop hoặc kết nối lại.".into(),
+            400 => "Google từ chối yêu cầu. Vui lòng đăng nhập lại hoặc liên hệ nhà phát triển.".into(),
             401 => "Phiên Google hết hạn hoặc đã bị thu hồi. Hãy ngắt kết nối và đăng nhập lại.".into(),
-            403 => "Google chưa cấp quyền hoặc API chưa bật. Kiểm tra consent, Test users và bật Gmail/Calendar API trong Google Cloud.".into(),
+            403 => "Google chưa cho phép truy cập. Hãy cấp các quyền được yêu cầu khi đăng nhập; nếu vẫn lỗi, liên hệ nhà phát triển.".into(),
             429 => "Đã vượt giới hạn Google API. Vui lòng thử lại sau.".into(),
             _ => format!("Google API trả lỗi HTTP {}. Vui lòng thử lại.", status.as_u16()),
         });
