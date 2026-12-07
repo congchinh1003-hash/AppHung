@@ -393,9 +393,9 @@ pub async fn google_disconnect(
         .try_lock()
         .map_err(|_| "Hãy chờ yêu cầu Google hiện tại hoàn tất hoặc hủy đăng nhập".to_string())?;
     match entry()?.delete_credential() {
-        Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
-        Err(_) => Err("Không xóa được kết nối Google khỏi kho xác thực".into()),
-    }?;
+        Ok(()) | Err(keyring::Error::NoEntry) => {}
+        Err(_) => return Err("Không xóa được kết nối Google khỏi kho xác thực".into()),
+    }
     state.authenticated.store(false, Ordering::SeqCst);
     use tauri::{Emitter, Manager};
     if let Some(window) = app.get_webview_window("reminder") {
