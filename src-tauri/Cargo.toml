@@ -1,0 +1,39 @@
+[package]
+name = "easynote"
+version = "0.2.0"
+description = "Không gian quản lý dành cho cửa hàng máy tính"
+authors = ["AppHung"]
+edition = "2021"
+
+[lib]
+name = "easynote_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+serde_json = "1"
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-notification = "2"
+tauri-plugin-single-instance = "2"
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["net", "io-util", "time", "sync"] }
+keyring = { version = "3", features = ["windows-native"] }
+rand = "0.8"
+sha2 = "0.10"
+base64 = "0.22"
+url = "2"
+webbrowser = "1"
+chrono = "0.4"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Diagnostics_Debug", "Win32_UI_WindowsAndMessaging"] }
+tauri-winrt-notification = "0.8"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

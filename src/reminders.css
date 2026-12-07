@@ -1,0 +1,233 @@
+.notification-options {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 22px;
+}
+.notification-options > label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.notification-options strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--text);
+}
+.notification-options small {
+  display: block;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.8;
+}
+.notification-options input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.notification-settings > .info-inline {
+  margin-top: 20px;
+  font-size: 10px;
+  line-height: 1.9;
+}
+.notification-errors {
+  margin-top: 15px;
+  padding: 13px 15px;
+  border-radius: 8px;
+  background: #fff4ed;
+  border: 1px solid #eed9c8;
+}
+.notification-errors p {
+  font-size: 11px;
+  color: #ad7757 !important;
+}
+.pending-reminders-link {
+  margin-top: 15px;
+}
+.snooze-status {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 11px;
+  margin-top: 12px;
+  color: var(--text-muted);
+}
+.reminder-floating {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 410px;
+  max-width: calc(100vw - 40px);
+  max-height: 85vh;
+  overflow: auto;
+  border-radius: 15px;
+  z-index: 75;
+  box-shadow: 0 16px 80px #102a3340;
+  border: 1px solid var(--border);
+  animation: reminder-appear 0.2s ease-out;
+}
+.reminder-surface {
+  color: var(--text);
+  background: var(--surface);
+  min-height: 100%;
+  padding: 25px 24px 0;
+}
+.reminder-window-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.reminder-bell {
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  border-radius: 14px;
+  background: var(--green-soft);
+  color: var(--green);
+  flex-shrink: 0;
+}
+.reminder-window-heading > div {
+  flex: 1;
+}
+.reminder-window-heading .eyebrow {
+  font-size: 8px;
+  letter-spacing: 1.6px;
+  margin-bottom: 5px;
+}
+.reminder-window-heading h1 {
+  font-size: 21px;
+  letter-spacing: -0.5px;
+}
+.reminder-intro {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 18px 0 23px;
+  line-height: 1.9;
+}
+.reminder-alert {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 18px;
+  margin-bottom: 15px;
+}
+.reminder-label {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--green);
+  font-weight: 600;
+}
+.reminder-at {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 9px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.reminder-alert h2 {
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 13px 0 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.reminder-alert-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.reminder-alert-actions .btn {
+  font-size: 10px;
+  min-height: 34px;
+  padding: 9px 11px;
+}
+.reminder-alert > .text-btn {
+  margin-top: 14px;
+  font-size: 10px;
+}
+.reminder-window-footer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding: 17px 0 19px;
+  font-size: 9px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-top: 20px;
+}
+.reminder-native-root {
+  min-height: 100vh;
+  background: var(--surface);
+}
+.reminder-native-root .reminder-surface {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.reminder-native-root .reminder-alerts {
+  flex: 1;
+}
+.reminder-error {
+  color: #c67d68 !important;
+  line-height: 1.8;
+  font-size: 11px;
+  margin: 12px 0;
+}
+.reminder-diagnostics {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.9;
+  margin: 15px 0;
+}
+.reminder-diagnostics summary {
+  cursor: pointer;
+  color: var(--green);
+}
+.reminder-diagnostics p {
+  font-size: 10px;
+  padding-top: 8px;
+}
+.reminder-floating button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+html[data-theme="dark"] .notification-errors {
+  background: #3b3027;
+  border-color: #594633;
+}
+html[data-theme="dark"] .notification-errors p {
+  color: #dcb493 !important;
+}
+html[data-theme="dark"] .reminder-alert {
+  background: var(--surface-alt);
+  border-color: var(--border);
+}
+html[data-theme="dark"] .reminder-alert h2 {
+  color: var(--text);
+}
+html[data-theme="dark"] .reminder-floating {
+  box-shadow: 0 15px 70px #0007;
+}
+@keyframes reminder-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reminder-floating {
+    animation: none;
+  }
+}

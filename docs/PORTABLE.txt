@@ -1,0 +1,17 @@
+EasyNote for Windows x64
+
+Portable: extract the ZIP, then open EasyNote.exe.
+Installer: run the setup EXE to install for your Windows user.
+No Rust, Visual Studio, C++ Build Tools, or administrator permission required.
+Microsoft Edge WebView2 Runtime must already be installed (normally present with Edge).
+The app does not install or update system runtimes. If WebView2 is missing, ask your IT team.
+
+Sign in with Google in your default browser. No OAuth configuration is needed by end users.
+Packaging previews labelled PREVIEW-no-Google-login cannot sign in until the developer
+configures the Google OAuth client and builds a new version.
+
+Portable means no installer: app data and login credentials still use your Windows profile,
+not the extracted folder. Moving the executable does not move your workspace.
+Google Drive sync requires the same Google account and a configured production build.
+
+Corporate Windows policies may require IT approval for unsigned applications.

@@ -1,0 +1,827 @@
+:root {
+  --surface: #fff;
+  --surface-alt: #f7f9f8;
+  --text: #263a37;
+  --text-muted: #82938c;
+  --green-soft: #eaf4ef;
+  --input: #fcfdfa;
+}
+.theme-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 9px;
+}
+.theme-selector button {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  padding: 21px 10px;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.theme-selector button.selected {
+  background: var(--green-soft);
+  border-color: #72af98;
+  color: var(--green);
+  box-shadow: 0 0 0 1px #72af9820;
+}
+.theme-description {
+  margin-top: 18px;
+  font-size: 11px;
+}
+.google-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.google-account {
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+.google-symbol {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: 47px;
+  height: 47px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #4285f4;
+  flex-shrink: 0;
+}
+.google-account-text {
+  flex: 1;
+}
+.google-account-text h2 {
+  font-size: 16px;
+}
+.google-account-text p {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+.connection-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: var(--text-muted);
+  padding: 7px 11px;
+  border-radius: 20px;
+  background: var(--surface-alt);
+  white-space: nowrap;
+}
+.connection-badge i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #9eaaa4;
+}
+.connection-badge.connected {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.connection-badge.connected i {
+  background: #4caa83;
+}
+.google-setup-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+.google-credentials {
+  margin-top: 25px;
+}
+.google-credentials .settings-buttons {
+  margin-bottom: 20px;
+}
+.google-page .info-inline {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.google-page a {
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+.google-page a svg {
+  vertical-align: middle;
+}
+.google-guide ol {
+  padding-left: 21px;
+  margin: 22px 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+.google-guide li {
+  padding: 0 0 16px 7px;
+}
+.google-guide strong {
+  color: var(--text);
+}
+.google-guide > p {
+  font-size: 11px !important;
+}
+.preview-google {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--green-soft);
+  padding: 17px 20px;
+}
+.preview-google strong {
+  font-size: 12px;
+}
+.preview-google p {
+  font-size: 11px;
+}
+.google-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 17px 19px;
+  background: #fff4ee;
+  border: 1px solid #eddacf;
+  border-radius: 9px;
+  color: #a77556;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.google-error > span {
+  flex: 1;
+}
+.google-error .icon-btn {
+  margin-left: auto;
+}
+.google-sync-panel {
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+}
+.google-sync-panel p {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+.google-tabs-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.google-tabs-toolbar .tabs {
+  border: 0;
+  padding-left: 0;
+}
+.google-tabs-toolbar .search-field {
+  max-width: 310px;
+}
+.google-tabs-toolbar .tabs button {
+  gap: 8px;
+}
+.google-calendar-layout {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.calendar-picker {
+  padding: 21px;
+}
+.calendar-picker h3 {
+  margin-bottom: 18px;
+}
+.calendar-picker label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  padding: 9px 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.calendar-picker label > i {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+.calendar-picker p {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-top: 15px;
+}
+.calendar-picker .btn {
+  margin-top: 16px;
+  font-size: 10px;
+  width: 100%;
+}
+.google-event {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 21px;
+  border-top: 1px solid var(--border);
+}
+.google-event-date {
+  width: 45px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+}
+.google-event-date strong {
+  font-size: 10px;
+  font-weight: 500;
+}
+.google-item-content {
+  min-width: 0;
+  flex: 1;
+}
+.google-item-content h3 {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.google-item-content p {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.google-event .btn {
+  font-size: 10px;
+}
+.google-mail {
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  padding: 23px;
+}
+.mail-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+.google-mail.unread .mail-icon {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.google-mail.unread h3 {
+  font-weight: 700;
+}
+.google-mail .row {
+  align-items: flex-start;
+}
+.google-mail small {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.mail-from {
+  display: block;
+  margin: 6px 0;
+  font-size: 10px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.google-mail .google-item-content > p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 12px 0;
+}
+.mail-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 15px;
+}
+.disconnect-confirm {
+  padding: 20px 24px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.disconnect-confirm > div {
+  flex: 1;
+}
+.disconnect-confirm p {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+.google-page button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.google-page > .info-card {
+  padding: 8px 5px;
+}
+.brand > span:last-child {
+  font-size: 23px;
+  letter-spacing: -1.2px;
+}
+.brand-pm {
+  margin-left: 0;
+}
+.brand small {
+  letter-spacing: 4px;
+}
+.sidebar {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.sidebar-bottom {
+  min-height: 170px;
+}
+
+html[data-theme="dark"] {
+  --surface: #1c282c;
+  --surface-alt: #202e32;
+  --input: #172327;
+  --text: #dce8e5;
+  --text-muted: #9aaea7;
+  --border: #304044;
+  --green: #80c9b0;
+  --green-soft: #233e36;
+  --muted: #91a69e;
+  --shadow: 0 2px 5px #00000010;
+  color: #dce8e5;
+  background: #151e23;
+  color-scheme: dark;
+}
+html[data-theme="dark"] body {
+  background: #151e23;
+}
+html[data-theme="dark"] .app-shell {
+  color: var(--text);
+}
+html[data-theme="dark"]
+  :is(
+    .sidebar,
+    .topbar,
+    .panel,
+    .stat-card,
+    .project-card,
+    .project-wrapper,
+    .modal,
+    .toast
+  ) {
+  background: var(--surface);
+  border-color: var(--border);
+}
+html[data-theme="dark"]
+  :is(
+    .workspace-badge,
+    .store-icon,
+    .local-card,
+    .date-chip,
+    .task-table-head,
+    .view-toggle,
+    .create-card,
+    .info-inline,
+    .meeting-date,
+    .kanban-column,
+    .modal-footer,
+    .search-field
+  ) {
+  background: var(--surface-alt);
+  border-color: var(--border);
+}
+html[data-theme="dark"]
+  :is(
+    .nav-item,
+    .project-nav,
+    .breadcrumb,
+    .save-indicator,
+    .date-chip,
+    .project-tag,
+    .due,
+    .muted,
+    .stat-card .row > span:first-child,
+    .task-title span,
+    .note-date,
+    .calendar-legend,
+    .weekday,
+    .day,
+    .meeting-meta,
+    .checkbox-label,
+    .field,
+    .field > span,
+    .app-footer
+  ) {
+  color: var(--text-muted);
+}
+html[data-theme="dark"]
+  :is(
+    h1,
+    h2,
+    h3,
+    .task-title strong,
+    .profile strong,
+    .workspace-badge strong,
+    .calendar-heading strong,
+    .meeting-date strong,
+    .breadcrumb strong
+  ) {
+  color: var(--text);
+}
+html[data-theme="dark"] .app-shell p {
+  color: var(--text-muted);
+}
+html[data-theme="dark"]
+  :is(.nav-item.active, .day.selected, .view-toggle button.active) {
+  background: var(--green-soft);
+  color: var(--green);
+}
+html[data-theme="dark"] .nav-item.active svg {
+  color: var(--green);
+}
+html[data-theme="dark"]
+  :is(
+    .nav-item:hover,
+    .project-nav:hover,
+    .icon-btn:hover,
+    .day:hover,
+    .add-line:hover,
+    .day-item:hover,
+    .agenda-item:hover,
+    .create-card:hover
+  ) {
+  background: #294039;
+  color: #b0dfc8;
+}
+html[data-theme="dark"]
+  :is(
+    .profile,
+    .nav-section,
+    .sidebar,
+    .topbar,
+    .tabs,
+    .task-row,
+    .add-line,
+    .task-table-head,
+    .card-actions,
+    .day-item,
+    .checklist-items label,
+    .meeting-decisions,
+    .modal-heading,
+    .modal-footer
+  ) {
+  border-color: var(--border);
+}
+html[data-theme="dark"] :is(.btn, select) {
+  background: #26363a;
+  border-color: #41534e;
+  color: #c2d6ca;
+}
+html[data-theme="dark"] .btn:hover {
+  background: #2c433c;
+  border-color: #628474;
+}
+html[data-theme="dark"] .btn.primary {
+  background: #3b9d80;
+  border-color: #3b9d80;
+  color: #f3fff9;
+}
+html[data-theme="dark"] .btn.primary:hover {
+  background: #49ae8d;
+}
+html[data-theme="dark"]
+  :is(
+    .field input,
+    .field textarea,
+    .field select,
+    .modal .field input,
+    .modal .field textarea,
+    .modal .field select
+  ) {
+  background: var(--input);
+  border-color: #3a4c4d;
+  color: #d0e4d9;
+}
+html[data-theme="dark"] :is(input, textarea)::placeholder {
+  color: #718880;
+}
+html[data-theme="dark"] .search-field input {
+  color: #d0e4d9;
+}
+html[data-theme="dark"] .search-field {
+  color: #8fa69b;
+}
+html[data-theme="dark"] .task-check {
+  background: #1b292b;
+  border-color: #526761;
+}
+html[data-theme="dark"] .task-check.checked {
+  background: #4c9d7e;
+  border-color: #4c9d7e;
+  color: #fff;
+}
+html[data-theme="dark"] .task-row.finished .task-title strong {
+  color: #80958b;
+}
+html[data-theme="dark"]
+  :is(
+    .text-btn,
+    .tabs button.selected,
+    .project-progress-label strong,
+    .meeting-decisions strong,
+    .local-card strong
+  ) {
+  color: #8ccbb1;
+}
+html[data-theme="dark"]
+  :is(
+    .tabs button,
+    .project-progress-label,
+    .project-card-footer,
+    .project-deadline,
+    .workspace-badge small,
+    .profile small,
+    .local-card span,
+    .agenda-time small,
+    .agenda-item small,
+    .create-card span,
+    .create-card strong
+  ) {
+  color: #95aaa0;
+}
+html[data-theme="dark"] :is(.count, .tabs b, .nav-item b) {
+  background: #30463c;
+  color: #a1cbb4;
+}
+html[data-theme="dark"] .progress {
+  background: #31423e;
+}
+html[data-theme="dark"] .priority.high {
+  background: #49342f;
+  color: #e5ac9a;
+}
+html[data-theme="dark"] .priority.medium {
+  background: #413c29;
+  color: #d8c083;
+}
+html[data-theme="dark"] .priority.low {
+  background: #294338;
+  color: #9bceb2;
+}
+html[data-theme="dark"] .due.late {
+  color: #eca89a;
+}
+html[data-theme="dark"] .avatar {
+  background: #34443d;
+  color: #c0d3bf;
+  border-color: var(--surface);
+}
+html[data-theme="dark"] .avatar.small {
+  background: #493f33;
+  color: #d2bea1;
+}
+html[data-theme="dark"] .compact .task-row:nth-child(3n) .avatar {
+  background: #403b51;
+  color: #c0b1dc;
+}
+html[data-theme="dark"] .compact .task-row:nth-child(3n + 1) .avatar {
+  background: #314354;
+  color: #a9c6df;
+}
+html[data-theme="dark"] .top-avatar {
+  background: #473d31;
+  color: #d5bc98;
+}
+html[data-theme="dark"] :is(.green, .empty-state > span) {
+  background: #284336;
+  color: #9dc8ab;
+}
+html[data-theme="dark"] .amber {
+  background: #443e2c;
+  color: #d2b875;
+}
+html[data-theme="dark"] .blue {
+  background: #2e4056;
+  color: #9bbce2;
+}
+html[data-theme="dark"] .rose {
+  background: #493437;
+  color: #e0a8ae;
+}
+html[data-theme="dark"] .stat-tick {
+  background: none;
+}
+html[data-theme="dark"] :is(.tone-0, .quick-note.tone-0) {
+  background: #302f23;
+  border-color: #45432f;
+}
+html[data-theme="dark"] :is(.tone-1, .quick-note.tone-1) {
+  background: #282d42;
+  border-color: #3b425b;
+}
+html[data-theme="dark"] :is(.tone-2, .quick-note.tone-2) {
+  background: #25372c;
+  border-color: #3a4b3b;
+}
+html[data-theme="dark"] .note-tag {
+  background: #49442d;
+  color: #d1c68f;
+}
+html[data-theme="dark"] .tone-1 .note-tag {
+  background: #3a3f60;
+  color: #bbc2e1;
+}
+html[data-theme="dark"] .tone-2 .note-tag {
+  background: #374b36;
+  color: #b6d1a8;
+}
+html[data-theme="dark"] .pinned {
+  color: #d7c18c;
+}
+html[data-theme="dark"] .quick-note > div {
+  color: #b8ab79;
+}
+html[data-theme="dark"] .day.is-today {
+  background: #4eaa88;
+  color: #f1fff5;
+}
+html[data-theme="dark"] .calendar.large .day {
+  border-color: #334540;
+}
+html[data-theme="dark"] .calendar.large .day.is-today {
+  border-color: #4eaa88;
+}
+html[data-theme="dark"] .calendar.large .day small {
+  color: #a0bfa7;
+}
+html[data-theme="dark"] .day.is-today small {
+  color: #edfff2;
+}
+html[data-theme="dark"] .focus-card {
+  background: #253a30;
+  border-color: #354e3d;
+}
+html[data-theme="dark"] .focus-icon {
+  background: #344f3d;
+  color: #a2c6a7;
+}
+html[data-theme="dark"] .focus-decoration {
+  color: #344b36;
+}
+html[data-theme="dark"] .focus-card .eyebrow {
+  color: #9eb59a;
+}
+html[data-theme="dark"] .focus-card > button {
+  color: #b4d4b2;
+}
+html[data-theme="dark"] .focus-card h3 {
+  color: #d1e4cc;
+}
+html[data-theme="dark"]
+  :is(
+    .quiet-empty,
+    .quiet-empty strong,
+    .day-item,
+    .empty-state,
+    .empty-state h3,
+    .agenda-time
+  ) {
+  color: #a0baaa;
+}
+html[data-theme="dark"] .checklist-items label {
+  color: #c1d1be;
+}
+html[data-theme="dark"] .checklist-items .done span {
+  color: #7d9380;
+}
+html[data-theme="dark"] .info-card {
+  color: #a9c3a7;
+}
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .nav-label {
+  color: #93a79d;
+}
+html[data-theme="dark"] .info-inline {
+  color: #a8bda1;
+}
+html[data-theme="dark"] .danger {
+  color: #dfab9f;
+}
+html[data-theme="dark"] .danger:hover {
+  background: #493632;
+  color: #ffbfb0;
+}
+html[data-theme="dark"] .toast {
+  color: #c6e0cc;
+  border-color: #4b6951;
+  box-shadow: 0 12px 50px #0005;
+}
+html[data-theme="dark"] .welcome-strip {
+  background: #243d31;
+  border-color: #3f5b44;
+  color: #afd3b1;
+}
+html[data-theme="dark"] .loading {
+  color: #a0c2a6;
+}
+html[data-theme="dark"] .kanban-card {
+  background: var(--surface);
+  border-color: var(--border);
+}
+html[data-theme="dark"] .kanban-card select {
+  background: #26363a;
+}
+html[data-theme="dark"] .kanban-column .count {
+  background: #35463c;
+}
+html[data-theme="dark"] .modal-backdrop {
+  background: #071512aa;
+}
+html[data-theme="dark"] .theme-selector button.selected {
+  color: #b6e7cd;
+  border-color: #75b496;
+}
+html[data-theme="dark"] .google-error {
+  background: #402f28;
+  border-color: #634a3c;
+  color: #e1b397;
+}
+html[data-theme="dark"] .google-error p {
+  color: #e1b397;
+}
+html[data-theme="dark"] .connection-badge.connected {
+  color: #a4dcc0;
+}
+html[data-theme="dark"] .google-symbol {
+  color: #83b3ff;
+}
+html[data-theme="dark"] .google-mail .mail-icon {
+  color: #b0c4b8;
+}
+
+@media (max-width: 1100px) {
+  .google-calendar-layout {
+    grid-template-columns: 205px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .google-event {
+    flex-wrap: wrap;
+  }
+  .google-event > .btn {
+    margin-left: 61px;
+  }
+  .google-setup-grid {
+    grid-template-columns: 1fr;
+  }
+  .google-tabs-toolbar {
+    flex-wrap: wrap;
+  }
+  .google-account {
+    flex-wrap: wrap;
+  }
+  .google-account-text {
+    min-width: 190px;
+  }
+}
+@media (max-width: 800px) {
+  .brand > span:last-child {
+    display: none;
+  }
+  .sidebar-bottom {
+    min-height: 80px;
+  }
+  .google-calendar-layout {
+    grid-template-columns: 1fr;
+  }
+  .google-sync-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .google-tabs-toolbar .tabs {
+    gap: 12px;
+  }
+  .disconnect-confirm {
+    flex-wrap: wrap;
+  }
+}

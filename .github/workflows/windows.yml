@@ -1,0 +1,70 @@
+name: Build Windows desktop
+on:
+  workflow_dispatch:
+    inputs:
+      allow_unconfigured:
+        description: 'Build a packaging preview without Google login (developer only)'
+        type: boolean
+        default: false
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Validate packaged Google login
+        id: google
+        shell: pwsh
+        env:
+          EASYNOTE_GOOGLE_CLIENT_JSON: ${{ secrets.EASYNOTE_GOOGLE_CLIENT_JSON }}
+          ALLOW_UNCONFIGURED: ${{ inputs.allow_unconfigured }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:EASYNOTE_GOOGLE_CLIENT_JSON)) {
+            if ($env:ALLOW_UNCONFIGURED -ne 'true') { throw 'Configure repository secret EASYNOTE_GOOGLE_CLIENT_JSON with the OAuth Desktop app JSON before releasing.' }
+            'label=EasyNote-Windows-PREVIEW-no-Google-login' >> $env:GITHUB_OUTPUT
+            'Packaging preview only: Google login is unavailable. Configure OAuth and rebuild before distributing.' >> $env:GITHUB_STEP_SUMMARY
+          } else {
+            $client = $env:EASYNOTE_GOOGLE_CLIENT_JSON | ConvertFrom-Json
+            if (!$client.installed.client_id -or !$client.installed.client_id.EndsWith('.apps.googleusercontent.com')) { throw 'OAuth JSON must be a Desktop app.' }
+            'label=EasyNote-Windows' >> $env:GITHUB_OUTPUT
+            'Google login configuration included in desktop binary.' >> $env:GITHUB_STEP_SUMMARY
+          }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+      - run: npm ci
+      - run: npx playwright install chromium
+      - run: npm test
+      - name: Check Rust and build Windows installer
+        env:
+          EASYNOTE_GOOGLE_CLIENT_JSON: ${{ secrets.EASYNOTE_GOOGLE_CLIENT_JSON }}
+        run: |
+          cargo test --locked --manifest-path src-tauri/Cargo.toml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run desktop:build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Prepare installer and portable ZIP
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force delivery,delivery/portable | Out-Null
+          Copy-Item src-tauri/target/release/bundle/nsis/*.exe delivery/
+          Copy-Item src-tauri/target/release/easynote.exe delivery/portable/EasyNote.exe
+          Copy-Item docs/PORTABLE.txt delivery/portable/README.txt
+          Compress-Archive -Path delivery/portable/* -DestinationPath delivery/EasyNote-Portable-Windows-x64.zip
+          Remove-Item -LiteralPath delivery/portable -Recurse
+          Get-ChildItem delivery -File | ForEach-Object { $hash = Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256; "$($hash.Hash)  $($_.Name)" } | Set-Content delivery/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.google.outputs.label }}
+          path: delivery/*
+          retention-days: 30
+          if-no-files-found: error

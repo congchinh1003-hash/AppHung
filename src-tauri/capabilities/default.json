@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Quyền cửa sổ chính và thông báo nhắc lịch",
+  "windows": ["main", "reminder"],
+  "permissions": ["core:default", "notification:default"]
+}
